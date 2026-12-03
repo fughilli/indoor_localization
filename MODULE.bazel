@@ -110,12 +110,17 @@ use_repo(swarm_crate, "swarm_crates")
 # Lighthouse (Vive Tracker) tracking: kernel, protocol, device (no_std), lhd and
 # the tools, from fughilli/lighthouse (moved out of this repo so Splanc's ESP32-P4
 # player can pin it too). lhd: bazel build -c opt @lighthouse//daemon:lhd
+# @8ed0b77 = lighthouse main after #8: the lone-station lock (#1, without which a single base
+# station never tracks), reacquisition (#2), lhd --help (#3), one station as a full fix (#4),
+# a lone mode-B station locks (#6), slow solves off the input path (#7), and station
+# lifecycle (#8): unseen stations expire, tilted ones are levelled from their gravity, a moved
+# station is solved again. Splanc pins the same commit.
 bazel_dep(name = "lighthouse", version = "0.0.0")
 archive_override(
     module_name = "lighthouse",
-    integrity = "sha256-8KeGlT7pzwdNLef7lhSrY6z3Dh94V+n5u6gwwPRVEKw=",
-    strip_prefix = "lighthouse-4919232c4e350efcfe4dd6e49a83929cdf046c4f",
-    urls = ["https://github.com/fughilli/lighthouse/archive/4919232c4e350efcfe4dd6e49a83929cdf046c4f.tar.gz"],
+    integrity = "sha256-6ctj+gj9eq4N19EMOfjEB8N7dLziYGEsmq+g88z92VQ=",
+    strip_prefix = "lighthouse-8ed0b777730ba56974fed65be446e16084fefb37",
+    urls = ["https://github.com/fughilli/lighthouse/archive/8ed0b777730ba56974fed65be446e16084fefb37.tar.gz"],
 )
 
 pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
